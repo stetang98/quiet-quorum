@@ -31,6 +31,10 @@ The last row is the median of sums. Nym setup took 14,286 ms once, excluded alon
 
 **Egress.** We compared both validated IPv4 strings in memory at the same echo service. They differed in both experiments. Published records contain the Boolean only. For a private side-by-side inspection, run `npm run benchmark -- --show-ip` locally and keep terminal output private. The echo establishes a changed source for its own request. The shared SDK, application transport and independent browser checks connect this observation to the RPC flow. We have no access to RPC server logs.
 
+## Public browser reproduction
+
+A [second run against the hosted site](../evidence/public-browser.json) exercised Chrome’s direct-RPC block, then a 2-of-3 proposal at block 151,137,790 and the public demo wallet at block 151,137,802. End-to-end wall times from pressing Check were 33.407 s with setup and 4.670 s with the same warm tunnel. The second read reported an enabled module. The film shows an earlier local production build reading Testnet. These two browser runs are separate from the paired Node CLI benchmark.
+
 ## Detecting accidental direct reads
 
 1. [The startup guard](../src/guard.ts) intercepts window fetch and XMLHttpRequest for the RPC host. The app checks both before live reads. The client accepts only the preset HTTPS endpoint and POST with redirects disabled. It has no direct fallback.

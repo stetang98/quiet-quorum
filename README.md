@@ -8,10 +8,12 @@ A signer can spot the discrepancy before anyone deploys or signs. Compare an agr
 
 ## A one-minute review
 
-1. **Open the page.** It decodes three saved RPC replies and re-creates the requests locally. In the fictional example all three names match, but a single signature can approve. The example uses a real contract simulation with synthetic addresses at block 151,136,077.
+1. **Open the page.** It decodes three saved RPC replies and re-creates the requests locally. In the fictional example all three addresses match, but a single signature can approve. The example uses a real contract simulation with synthetic addresses at block 151,136,077.
 2. **Change the proposal.** Select **Review another setup**. Leave the local brief at two, set proposed signatures to two and choose **Check via Nym**. A first connection can take over a minute. Rehearsal uses a single read-only call for creation and inspection. Nothing is deployed.
 3. **Look at an existing account.** Select **Deployed Safe** and **Fill public EquiliBot example**. At the time of recording, its one signer matched the illustrative brief and a module was enabled. Inspect any module separately. This is a public [third-party test fixture](https://github.com/UjjwalCodes01/Equilibot/blob/7b3ebe796da1dc08710df6783de4c0c3bbc9c382/README.md#L130-L142), with no partnership implied.
 4. **Review the route.** See latency, egress and the direct-read guard in the report. Disconnect the network before a new lookup to test failure. No live verdict appears. The saved example can still be restored in the loaded tab.
+
+[Public Chrome run](evidence/public-browser.json) · [Browser tests](e2e/review.spec.ts) · [Policy checks](tests/brief.test.ts)
 
 ## How it works
 
@@ -47,6 +49,6 @@ Read [the measurement protocol](docs/routing.md) before running. The reference f
 - Use only public test data. The provider learns addresses, proposal data, timing and repeated reads. The host sees page visits. An observer may correlate traffic. The expected roster never enters the RPC request as a comparison list, but proposed owners might be identical.
 - A match means only that the reported owners and threshold agree. Guard permissions, modules beyond the first entry, signers' identities and the actual transaction require separate review. Nonstandard proxies can report arbitrary values. No transaction signing, contract auditing, fund transfers or mainnet support.
 - The signed authority of an existing account can change after a read. One RPC provider supplies block data. A client timeout can leave an in-flight tunnel request running. Reload to clear a failed session.
-- No merchant, token or paid pilot. The working hypothesis is that some DAO reviewers will accept extra time to reduce metadata exposure. The twelve synthetic regression cases do not measure adoption.
+- No paid pilot has run. The working hypothesis is that some DAO reviewers will accept extra time to reduce metadata exposure. The twelve synthetic regression cases do not measure adoption.
 
 Built for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon), Nym track. AI tools assisted with research, implementation and testing. MIT for original code. Nym SDK packages use Apache-2.0. Bundled Manrope and IBM Plex Mono use the SIL Open Font License. [Third-party notices](public/licenses).
