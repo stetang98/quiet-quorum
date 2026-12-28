@@ -1,0 +1,105 @@
+{
+  "capturedAt": "2026-12-28T15:45:48.114Z",
+  "chainId": 97,
+  "sample": "src/safe.ts#sample",
+  "flows": [
+    "Chain & block",
+    "Safe factory",
+    "Signer policy"
+  ],
+  "targetPairs": 3,
+  "maxAttempts": 5,
+  "echo": "ipify IPv4",
+  "timing": "totalMs sums the three RPC frame times in flow order. Setup and echo are excluded.",
+  "setupMs": 14286,
+  "ipChanged": true,
+  "attempts": [
+    {
+      "order": [
+        "direct",
+        "nym"
+      ],
+      "direct": {
+        "totalMs": 2432,
+        "flowMs": [
+          1655,
+          304,
+          473
+        ]
+      },
+      "nym": {
+        "totalMs": 10091,
+        "flowMs": [
+          6708,
+          1530,
+          1853
+        ]
+      }
+    },
+    {
+      "order": [
+        "nym",
+        "direct"
+      ],
+      "nym": {
+        "totalMs": 4520,
+        "flowMs": [
+          814,
+          1735,
+          1971
+        ]
+      },
+      "direct": {
+        "totalMs": 2287,
+        "flowMs": [
+          1530,
+          293,
+          464
+        ]
+      }
+    },
+    {
+      "order": [
+        "direct",
+        "nym"
+      ],
+      "direct": {
+        "totalMs": 1071,
+        "flowMs": [
+          301,
+          305,
+          465
+        ]
+      },
+      "nym": {
+        "totalMs": 4990,
+        "flowMs": [
+          911,
+          2068,
+          2011
+        ]
+      }
+    }
+  ],
+  "matchedPairs": 3,
+  "failedPairs": 0,
+  "businessResultsMatch": true,
+  "medians": {
+    "direct": {
+      "totalMs": 2287,
+      "flowMs": [
+        1530,
+        304,
+        465
+      ]
+    },
+    "nym": {
+      "totalMs": 4990,
+      "flowMs": [
+        911,
+        1735,
+        1971
+      ]
+    }
+  }
+}

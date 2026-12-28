@@ -1,0 +1,34 @@
+{
+  "name": "quiet-quorum",
+  "version": "1.0.0",
+  "description": "Review Safe signer policy on BSC Testnet via Nym.",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "benchmark": "tsx scripts/benchmark.ts --public-example",
+    "e2e": "playwright test",
+    "medians": "tsx scripts/medians.ts",
+    "proof": "tsx scripts/browser-proof.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@nymproject/mix-fetch": "3.1.2",
+    "@safe-global/safe-deployments": "1.37.68",
+    "viem": "2.58.15"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

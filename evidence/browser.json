@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-28T15:51:11.405Z",
+  "page": "http://127.0.0.1:47886/",
+  "chromium": "159.0.8154.113",
+  "guard": "Direct fetch and XHR blocked by the app.",
+  "cspEnforced": true,
+  "httpsDirectOtherThanHost": [
+    "https://validator.nymtech.net"
+  ],
+  "gatewayProtocols": [
+    "wss:"
+  ],
+  "results": [
+    {
+      "mode": "plan",
+      "elapsedMs": 28848,
+      "block": "151137026",
+      "verdict": "The owner policy matches.",
+      "reads": [
+        "7.81 s · eth_call",
+        "1.82 s · eth_call",
+        "2.37 s · eth_call"
+      ]
+    },
+    {
+      "mode": "existing",
+      "elapsedMs": 4675,
+      "block": "151137041",
+      "verdict": "Owner match. Check modules.",
+      "reads": [
+        "1.02 s · eth_call",
+        "1.67 s · eth_call",
+        "1.77 s · eth_call"
+      ]
+    }
+  ]
+}

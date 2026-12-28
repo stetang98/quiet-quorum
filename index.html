@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://validator.nymtech.net wss:; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rehearse a Safe setup or read its signers on BNB Smart Chain Testnet through Nym. Check the owners and threshold against a private brief."
+    />
+    <title>Quiet Quorum · Safe signer review</title>
+    <link rel="icon" href="./mark.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img width="38" height="38" src="./mark.svg" alt="" />Quiet Quorum</a
+        >
+        <nav>
+          <a href="#review" aria-current="page">Review</a
+          ><a href="#route">Route report</a><a href="#guide">Guide</a>
+        </nav>
+        <span class="network"><i></i>BSC Testnet</span>
+      </div>
+    </header>
+    <main class="wrap" id="review">
+      <div class="eyeline">
+        <span class="mono"
+          ><span class="diamond">◆</span> SAFE SIGNER REVIEW</span
+        ><button class="text" id="watch">▷ &nbsp; Watch demo</button>
+      </div>
+      <section id="output" aria-label="Review result">
+        <h1>Checking the saved rehearsal…</h1>
+      </section>
+      <div id="status" role="status" hidden></div>
+      <div class="actions">
+        <button class="primary" id="live">
+          Rehearse via Nym <span>↗</span>
+        </button>
+        <button id="edit">Review another setup</button>
+        <button class="text" id="reset" hidden>Restore example</button>
+        <span class="explain">Read only &nbsp;·&nbsp; No wallet or gas</span>
+      </div>
+      <p class="fine" id="cost">
+        Via Nym, the RPC sees the proposed setup or Safe address and an exit IP.
+        Your expected policy stays local.
+      </p>
+      <div id="facts"></div>
+      <section id="route" class="sheet">
+        <div class="eyeline">
+          <span class="mono">02 / ROUTE REPORT</span
+          ><a
+            class="text"
+            href="https://github.com/stetang98/quiet-quorum/blob/main/docs/routing.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Method ↗</a
+          >
+        </div>
+        <h2>Who sees the request?</h2>
+        <p>
+          The RPC can see a Safe address or a proposed setup. It sees the Nym
+          exit IP. Your comparison brief stays on this page.
+        </p>
+        <div class="path">
+          <b>You</b><span></span><b>Gateway</b><span></span><b>Nym mixnet</b
+          ><span></span><b>Exit</b><span></span><b>BSC RPC</b>
+        </div>
+        <div class="routegrid">
+          <div>
+            <h3>Bypass checks</h3>
+            <p id="guard">Checking browser policy…</p>
+            <button id="testguard">Run guard check</button>
+            <p class="fine">
+              The page also limits direct connections with a browser policy.
+              Network failure stops the read.
+            </p>
+          </div>
+          <div>
+            <h3>Recorded public benchmark</h3>
+            <div id="benchmark"></div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="sheet">
+        <div class="mono">03 / FIELD GUIDE</div>
+        <h2>Check the people behind the number.</h2>
+        <details open>
+          <summary>How do I read the example?</summary>
+          <p>
+            A fictional DAO agrees on two signatures from three owners. The
+            proposed setup accepts just one. Quiet Quorum reconstructs three
+            saved BSC Testnet responses on this device. Try a new rehearsal with
+            two signatures to see both policies agree.
+          </p>
+        </details>
+        <details>
+          <summary>What does a live rehearsal do?</summary>
+          <p>
+            The first read anchors the network and block. The second checks Safe
+            factory data. The third simulates creating a Safe 1.4.1 and queries
+            it inside the same read-only call. Nothing is deployed. This
+            simulates a specific template, with the compatibility handler, no
+            funding and no optional setup calls. It cannot certify another
+            deployment or arbitrary transaction.
+          </p>
+        </details>
+        <details>
+          <summary>Can I check an existing Safe?</summary>
+          <p>
+            Choose “Review another setup” and select “Deployed Safe”. Enter a
+            BSC Testnet Safe and a roster from a trusted source. Discovery of an
+            enabled module is a reason to check additional permissions
+            separately. This app checks the first module slot and reported owner
+            policy. It does not verify who holds keys, every execution path or
+            the trustworthiness of an RPC provider.
+          </p>
+        </details>
+        <details>
+          <summary>What stays private?</summary>
+          <p>
+            The expected signer list stays in memory. In rehearsal mode, the
+            proposed roster is visible to the RPC. For deployed mode only the
+            Safe and standard reads are sent. The page host, Nym directory and
+            entry gateway can see your connection. The SDK may keep gateway
+            identity in browser storage. Close this tab to end the tunnel. Avoid
+            sensitive details, live funds and secret keys.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Quiet Quorum &nbsp; / &nbsp; BNB Privacy Hackathon</span
+      ><a
+        href="https://github.com/stetang98/quiet-quorum"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Source on GitHub ↗</a
+      >
+    </footer>
+    <dialog id="setup">
+      <form id="settings" autocomplete="off">
+        <div class="eyeline">
+          <h2>Set up a review</h2>
+          <button type="button" data-close aria-label="Close">×</button>
+        </div>
+        <p class="fine">
+          BSC Testnet only. Use public addresses. Never enter a key or recovery
+          phrase.
+        </p>
+        <label
+          >Mode<select id="mode">
+            <option value="plan">New Safe rehearsal</option>
+            <option value="existing">Deployed Safe</option>
+          </select></label
+        >
+        <fieldset>
+          <legend>Expected policy · stays local</legend>
+          <label
+            >Expected owners, one per line<textarea
+              id="brief"
+              spellcheck="false"
+              rows="3"
+              required
+              maxlength="1500"
+            ></textarea>
+          </label>
+          <label
+            >Required signatures<input
+              type="number"
+              min="1"
+              max="32"
+              id="expected"
+              required
+          /></label>
+        </fieldset>
+        <fieldset id="proposed">
+          <legend>Proposed setup · sent via Nym</legend>
+          <label
+            >Proposed owners, one per line<textarea
+              id="owners"
+              spellcheck="false"
+              rows="3"
+              required
+              maxlength="1500"
+            ></textarea>
+          </label>
+          <div class="two">
+            <label
+              >Signatures<input
+                type="number"
+                min="1"
+                max="32"
+                id="required"
+                required
+            /></label>
+            <label
+              >Salt nonce<input
+                type="text"
+                id="salt"
+                inputmode="numeric"
+                required
+                maxlength="78"
+            /></label>
+          </div>
+        </fieldset>
+        <fieldset id="deployed" hidden disabled>
+          <legend>Wallet · sent via Nym</legend>
+          <label
+            >Existing Safe address<input
+              type="text"
+              spellcheck="false"
+              required
+              id="address"
+              maxlength="42"
+          /></label>
+          <button type="button" class="text" id="loadDemo">
+            Fill public EquiliBot example
+          </button>
+          <small
+            >Loads a documented BSC Testnet Safe with an illustrative one-owner
+            brief. No affiliation.</small
+          >
+        </fieldset>
+        <p class="fine">
+          The RPC sees the proposed setup or wallet address. A live check may
+          take a minute or longer.
+        </p>
+        <p role="alert" id="invalid"></p>
+        <button type="submit" class="primary">Check via Nym ↗</button>
+      </form>
+    </dialog>
+    <dialog id="movie">
+      <div class="eyeline">
+        <b>Quiet Quorum · Demo</b
+        ><button data-close aria-label="Close">×</button>
+      </div>
+      <video controls playsinline preload="none" src="./demo.mp4"></video>
+    </dialog>
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>
