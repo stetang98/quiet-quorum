@@ -1,6 +1,11 @@
-import { inspect, network, type Request, type Query } from "./safe";
+import { inspect, network, opNetwork, type Request, type Query } from "./safe";
 export type Transport = (url: string, init: RequestInit) => Promise<Response>;
-export type Frame = { request: Request; reply: unknown; ms: number };
+export type Frame = {
+  request: Request;
+  reply: unknown;
+  attempts?: number;
+  ms: number;
+};
 export type Progress = (stage: number) => void;
 export function timeout<T>(operation: Promise<T>, ms: number): Promise<T> {
   let handle: ReturnType<typeof setTimeout>;
@@ -70,7 +75,7 @@ export async function connect() {
   );
   const via: Transport = async (url, init) => {
     if (
-      url !== network ||
+      (url !== network && url !== opNetwork) ||
       init.method !== "POST" ||
       init.redirect !== "error" ||
       (await getTunnelState()).state !== "ready"

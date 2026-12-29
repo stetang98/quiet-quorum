@@ -4,13 +4,35 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://validator.nymtech.net wss:; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://validator.nymtech.net https://api.ipify.org wss:; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Rehearse a Safe setup or read its signers on BNB Smart Chain Testnet through Nym. Check the owners and threshold against a private brief."
+      content="Rehearse a Safe setup or read its signers on BSC and opBNB Testnets through Nym. Check the owners and threshold against a private brief."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Quiet Quorum · Same threshold, different owners"
+    />
+    <meta
+      property="og:description"
+      content="Compare Safe signers on BSC and opBNB testnets. Try two recorded examples or run live reads through Nym."
+    />
+    <meta
+      property="og:url"
+      content="https://stetang98.github.io/quiet-quorum/"
+    />
+    <meta
+      property="og:image"
+      content="https://stetang98.github.io/quiet-quorum/preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image:alt"
+      content="Two Safe proposals both require two signatures out of three. The opBNB proposal includes an unexpected owner."
     />
     <title>Quiet Quorum · Safe signer review</title>
     <link rel="icon" href="./mark.svg" />
@@ -25,7 +47,7 @@
           <a href="#review" aria-current="page">Review</a
           ><a href="#route">Route report</a><a href="#guide">Guide</a>
         </nav>
-        <span class="network"><i></i>BSC Testnet</span>
+        <span class="network"><i></i>BNB Testnets</span>
       </div>
     </header>
     <main class="wrap" id="review">
@@ -42,7 +64,8 @@
         <button class="primary" id="live">
           Rehearse via Nym <span>↗</span>
         </button>
-        <button id="edit">Review another setup</button>
+        <button id="pair">Compare two chains</button
+        ><button id="edit">Review another setup</button>
         <button class="text" id="reset" hidden>Restore example</button>
         <span class="explain">Read only &nbsp;·&nbsp; No wallet or gas</span>
       </div>
@@ -69,16 +92,24 @@
         </p>
         <div class="path">
           <b>You</b><span></span><b>Gateway</b><span></span><b>Nym mixnet</b
-          ><span></span><b>Exit</b><span></span><b>BSC RPC</b>
+          ><span></span><b>Exit</b><span></span><b>BNB RPC</b>
         </div>
         <div class="routegrid">
           <div>
+            <h3>Compare your IP routes</h3>
+            <p class="fine">
+              Optional. ipify receives your public IP directly and a second
+              request through Nym. No wallet data goes to ipify. We keep only
+              the comparison and timings.
+            </p>
+            <button id="echo">Check my route</button>
+            <p role="status" id="echoResult"></p>
             <h3>Bypass checks</h3>
             <p id="guard">Checking browser policy…</p>
             <button id="testguard">Run guard check</button>
             <p class="fine">
               The page also limits direct connections with a browser policy.
-              Network failure stops the read.
+              Network failure stops the read on either testnet.
             </p>
           </div>
           <div>
@@ -96,29 +127,33 @@
             A fictional DAO agrees on two signatures from three owners. The
             proposed setup accepts just one. Quiet Quorum reconstructs three
             saved BSC Testnet responses on this device. Try a new rehearsal with
-            two signatures to see both policies agree.
+            two signatures to see both policies agree. Choose “Compare two
+            chains” to find a different problem. Two fictional proposals both
+            require two signatures, but one signer changed. Edit either proposal
+            to try your own rotation.
           </p>
         </details>
         <details>
           <summary>What does a live rehearsal do?</summary>
           <p>
-            The first read anchors the network and block. The second checks Safe
-            factory data. The third simulates creating a Safe 1.4.1 and queries
-            it inside the same read-only call. Nothing is deployed. This
-            simulates a specific template, with the compatibility handler, no
-            funding and no optional setup calls. It cannot certify another
-            deployment or arbitrary transaction.
+            Each chain supplies its own finality header. Three reads check the
+            network and time, the Safe factory, then the owners. The rehearsal
+            simulates creating and inspecting a Safe 1.4.1 within one read-only
+            call. A final header read checks the same block hash. Nothing is
+            deployed. This simulates a specific template, with the compatibility
+            handler, no funding and no optional setup calls. It cannot certify
+            another deployment or arbitrary transaction.
           </p>
         </details>
         <details>
           <summary>Can I check an existing Safe?</summary>
           <p>
             Choose “Review another setup” and select “Deployed Safe”. Enter a
-            BSC Testnet Safe and a roster from a trusted source. Discovery of an
-            enabled module is a reason to check additional permissions
-            separately. This app checks the first module slot and reported owner
-            policy. It does not verify who holds keys, every execution path or
-            the trustworthiness of an RPC provider.
+            BSC or opBNB Testnet Safe and a roster from a trusted source.
+            Discovery of an enabled module is a reason to check additional
+            permissions separately. This app checks the first module slot and
+            reported owner policy. It does not verify who holds keys, every
+            execution path or the trustworthiness of an RPC provider.
           </p>
         </details>
         <details>
@@ -150,9 +185,16 @@
           <button type="button" data-close aria-label="Close">×</button>
         </div>
         <p class="fine">
-          BSC Testnet only. Use public addresses. Never enter a key or recovery
+          Testnets only. Use public addresses. Never enter a key or recovery
           phrase.
         </p>
+        <label
+          >Network<select id="chain">
+            <option value="97">BSC Testnet</option>
+            <option value="5611">opBNB Testnet</option>
+            <option value="both">Compare BSC and opBNB</option>
+          </select></label
+        >
         <label
           >Mode<select id="mode">
             <option value="plan">New Safe rehearsal</option>
@@ -180,7 +222,7 @@
           /></label>
         </fieldset>
         <fieldset id="proposed">
-          <legend>Proposed setup · sent via Nym</legend>
+          <legend>BSC proposed setup · sent via Nym</legend>
           <label
             >Proposed owners, one per line<textarea
               id="owners"
@@ -210,7 +252,7 @@
           </div>
         </fieldset>
         <fieldset id="deployed" hidden disabled>
-          <legend>Wallet · sent via Nym</legend>
+          <legend>BSC wallet · sent via Nym</legend>
           <label
             >Existing Safe address<input
               type="text"
@@ -226,6 +268,47 @@
             >Loads a documented BSC Testnet Safe with an illustrative one-owner
             brief. No affiliation.</small
           >
+        </fieldset>
+        <fieldset id="altPlan" hidden disabled>
+          <legend>opBNB proposed setup · sent via Nym</legend>
+          <label
+            >Proposed owners, one per line<textarea
+              id="owners2"
+              spellcheck="false"
+              rows="3"
+              maxlength="1500"
+              required
+            ></textarea>
+          </label>
+          <div class="two">
+            <label
+              >Signatures<input
+                type="number"
+                id="required2"
+                min="1"
+                max="32"
+                required
+            /></label>
+            <label
+              >Salt nonce<input
+                type="text"
+                id="salt2"
+                inputmode="numeric"
+                maxlength="78"
+                required
+            /></label>
+          </div>
+        </fieldset>
+        <fieldset id="altExisting" hidden disabled>
+          <legend>opBNB wallet · sent via Nym</legend>
+          <label
+            >Existing Safe address<input
+              type="text"
+              spellcheck="false"
+              id="address2"
+              maxlength="42"
+              required
+          /></label>
         </fieldset>
         <p class="fine">
           The RPC sees the proposed setup or wallet address. A live check may

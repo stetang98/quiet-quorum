@@ -18,16 +18,20 @@ import {
 import { replay, type Frame } from "../src/route";
 import disk from "../evidence/rehearsal.json";
 
-test("Testnet constants match the Safe 1.4.1 deployment registry", () => {
-  const versions = { version: "1.4.1", network: "97" };
-  for (const [resolve, expected] of [
-    [getProxyFactoryDeployment, factory],
-    [getSafeSingletonDeployment, singleton],
-    [getCompatibilityFallbackHandlerDeployment, handler],
-  ] as const) {
-    assert.equal(resolve(versions)?.networkAddresses["97"], expected);
-  }
-});
+for (const network of ["97", "5611"])
+  test(
+    "Chain " + network + " constants match the Safe 1.4.1 deployment registry",
+    () => {
+      const versions = { version: "1.4.1", network };
+      for (const [resolve, expected] of [
+        [getProxyFactoryDeployment, factory],
+        [getSafeSingletonDeployment, singleton],
+        [getCompatibilityFallbackHandlerDeployment, handler],
+      ] as const) {
+        assert.equal(resolve(versions)?.networkAddresses[network], expected);
+      }
+    },
+  );
 test("Saved via-Nym and direct frames reconstruct the same setup at their respective heights", async () => {
   const [a, b] = await Promise.all(
     [disk.direct, disk.mix].map((frames) => replay(sample, frames as Frame[])),

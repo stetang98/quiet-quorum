@@ -1,7 +1,7 @@
 {
   "name": "quiet-quorum",
   "version": "1.0.0",
-  "description": "Review Safe signer policy on BSC Testnet via Nym.",
+  "description": "Review Safe signer policy on BSC and opBNB Testnets via Nym.",
   "scripts": {
     "test": "tsx --test tests/*.test.ts",
     "build": "tsc --noEmit && vite build",
@@ -10,6 +10,8 @@
     "benchmark": "tsx scripts/benchmark.ts --public-example",
     "e2e": "playwright test",
     "medians": "tsx scripts/medians.ts",
+    "pair": "tsx scripts/pair.ts",
+    "sessions": "tsx scripts/sessions.ts --record",
     "proof": "tsx scripts/browser-proof.ts"
   },
   "keywords": [],

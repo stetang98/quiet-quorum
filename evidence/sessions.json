@@ -1,0 +1,192 @@
+{
+  "chainId": 97,
+  "sample": "src/safe.ts#sample",
+  "flows": ["Chain & block", "Safe factory", "Signer policy"],
+  "method": "Three sequential Node processes, one fresh SDK tunnel per process. Each targets three matched pairs in at most five alternating attempts after an ipify IPv4 change.",
+  "timing": "Pooled medians use matched pairs from complete sessions only. Each total sums three RPC frames before taking the median. Setup covers connect() on successful starts. Elapsed time includes process start, setup, echo, attempts and cleanup.",
+  "limitations": "One device and RPC provider. Paths can repeat across starts. Echo only checks its own request. Business fields are compared within each session. Order, caching and first use can affect timing.",
+  "summary": {
+    "starts": 3,
+    "tunnelsReady": 3,
+    "changedEchoes": 3,
+    "completedSessions": 3,
+    "matchedPairs": 9,
+    "failedPairs": 0,
+    "medianSetupMs": 16772,
+    "pooledPairs": 9,
+    "pooledMedians": {
+      "direct": {
+        "totalMs": 2155,
+        "flowMs": [1396, 296, 462]
+      },
+      "nym": {
+        "totalMs": 10396,
+        "flowMs": [1227, 2836, 2772]
+      }
+    }
+  },
+  "sessions": [
+    {
+      "startedAt": "2026-12-29T03:25:21.977Z",
+      "elapsedMs": 74584,
+      "setupMs": 16772,
+      "ipChanged": true,
+      "attempts": [
+        {
+          "order": ["direct", "nym"],
+          "direct": {
+            "totalMs": 2274,
+            "flowMs": [1491, 305, 478]
+          },
+          "nym": {
+            "totalMs": 18545,
+            "flowMs": [14278, 2118, 2149]
+          }
+        },
+        {
+          "order": ["nym", "direct"],
+          "nym": {
+            "totalMs": 10396,
+            "flowMs": [993, 3958, 5445]
+          },
+          "direct": {
+            "totalMs": 2287,
+            "flowMs": [1492, 308, 487]
+          }
+        },
+        {
+          "order": ["direct", "nym"],
+          "direct": {
+            "totalMs": 1136,
+            "flowMs": [304, 355, 477]
+          },
+          "nym": {
+            "totalMs": 8468,
+            "flowMs": [1227, 3681, 3560]
+          }
+        }
+      ],
+      "matchedPairs": 3,
+      "failedPairs": 0,
+      "businessResultsMatch": true,
+      "medians": {
+        "direct": {
+          "totalMs": 2274,
+          "flowMs": [1491, 308, 478]
+        },
+        "nym": {
+          "totalMs": 10396,
+          "flowMs": [1227, 3681, 3560]
+        }
+      }
+    },
+    {
+      "startedAt": "2026-12-29T03:26:36.564Z",
+      "elapsedMs": 86562,
+      "setupMs": 31371,
+      "ipChanged": true,
+      "attempts": [
+        {
+          "order": ["direct", "nym"],
+          "direct": {
+            "totalMs": 2155,
+            "flowMs": [1393, 300, 462]
+          },
+          "nym": {
+            "totalMs": 12978,
+            "flowMs": [7627, 2836, 2515]
+          }
+        },
+        {
+          "order": ["nym", "direct"],
+          "nym": {
+            "totalMs": 7280,
+            "flowMs": [1037, 4327, 1916]
+          },
+          "direct": {
+            "totalMs": 2184,
+            "flowMs": [1454, 288, 442]
+          }
+        },
+        {
+          "order": ["direct", "nym"],
+          "direct": {
+            "totalMs": 990,
+            "flowMs": [268, 269, 453]
+          },
+          "nym": {
+            "totalMs": 13228,
+            "flowMs": [790, 5601, 6837]
+          }
+        }
+      ],
+      "matchedPairs": 3,
+      "failedPairs": 0,
+      "businessResultsMatch": true,
+      "medians": {
+        "direct": {
+          "totalMs": 2155,
+          "flowMs": [1393, 288, 453]
+        },
+        "nym": {
+          "totalMs": 12978,
+          "flowMs": [1037, 4327, 2515]
+        }
+      }
+    },
+    {
+      "startedAt": "2026-12-29T03:28:03.126Z",
+      "elapsedMs": 54794,
+      "setupMs": 15644,
+      "ipChanged": true,
+      "attempts": [
+        {
+          "order": ["direct", "nym"],
+          "direct": {
+            "totalMs": 2395,
+            "flowMs": [1476, 296, 623]
+          },
+          "nym": {
+            "totalMs": 12919,
+            "flowMs": [8119, 2028, 2772]
+          }
+        },
+        {
+          "order": ["nym", "direct"],
+          "nym": {
+            "totalMs": 5832,
+            "flowMs": [1023, 1964, 2845]
+          },
+          "direct": {
+            "totalMs": 2096,
+            "flowMs": [1396, 271, 429]
+          }
+        },
+        {
+          "order": ["direct", "nym"],
+          "direct": {
+            "totalMs": 939,
+            "flowMs": [263, 257, 419]
+          },
+          "nym": {
+            "totalMs": 6275,
+            "flowMs": [1318, 2606, 2351]
+          }
+        }
+      ],
+      "matchedPairs": 3,
+      "failedPairs": 0,
+      "businessResultsMatch": true,
+      "medians": {
+        "direct": {
+          "totalMs": 2096,
+          "flowMs": [1396, 271, 429]
+        },
+        "nym": {
+          "totalMs": 6275,
+          "flowMs": [1318, 2028, 2772]
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,12 @@
-import { network } from "./safe";
+import { network, opNetwork } from "./safe";
 export function installGuard() {
   const protect = (url: string) => {
-    if (new URL(url, location.href).hostname === new URL(network).hostname)
+    if (
+      [network, opNetwork].some(
+        (host) =>
+          new URL(url, location.href).hostname === new URL(host).hostname,
+      )
+    )
       throw new Error("Direct RPC blocked by Quiet Quorum.");
   };
   const native = window.fetch.bind(window);
@@ -21,7 +26,7 @@ export function installGuard() {
     protect(String(args[1]));
     return open.apply(this, args);
   } as typeof open;
-  return async () => {
+  async function blocked(network: string) {
     let fetchBlocked = false,
       xhrBlocked = false;
     try {
@@ -41,5 +46,6 @@ export function installGuard() {
         e instanceof Error && e.message.startsWith("Direct RPC blocked");
     }
     return fetchBlocked && xhrBlocked;
-  };
+  }
+  return async () => (await blocked(network)) && (await blocked(opNetwork));
 }

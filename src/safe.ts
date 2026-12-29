@@ -15,6 +15,8 @@ import {
 } from "viem";
 
 export const network = "https://bsc-testnet.bnbchain.org/";
+export const opNetwork = "https://opbnb-testnet.publicnode.com/";
+export const endpoints = { 97: network, 5611: opNetwork } as const;
 export const multicall: Address = "0xca11bde05977b3631167028862be2a173976ca11";
 export const factory: Address = "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67";
 export const singleton: Address = "0x41675C099F32341bf84BFc5382aF534df5C7461a";
@@ -147,7 +149,12 @@ const call = (target: Address, functionName: View) => ({
   target,
   callData: encodeFunctionData({ abi, functionName }),
 });
-export async function inspect(q: Query, send: Send): Promise<Snapshot> {
+export async function inspect(
+  q: Query,
+  send: Send,
+  pin?: { chain: 97 | 5611; block: string; timestamp: number },
+): Promise<Snapshot> {
+  const expected = BigInt(pin?.chain ?? 97);
   const query =
     q.kind === "plan"
       ? plan(q.owners, q.required, q.salt)
@@ -184,15 +191,19 @@ export async function inspect(q: Query, send: Send): Promise<Snapshot> {
       throw Error("Mixed or invalid BSC blocks. Start a fresh review.");
     return { height, values };
   }
-  const { height, values: head } = await batch(1, [
-    call(multicall, "getChainId"),
-    call(multicall, "getCurrentBlockTimestamp"),
-  ]);
+  const { height, values: head } = await batch(
+    1,
+    [
+      call(multicall, "getChainId"),
+      call(multicall, "getCurrentBlockTimestamp"),
+    ],
+    pin ? BigInt(pin.block) : undefined,
+  );
   if (
     decodeFunctionResult({ abi, functionName: "getChainId", data: head[0] }) !==
-    97n
+    expected
   )
-    throw Error("Wrong network. This tool only reads BSC Testnet.");
+    throw Error("Wrong network. Check the selected BNB testnet.");
   const timestamp = Number(
     decodeFunctionResult({
       abi,
@@ -200,8 +211,14 @@ export async function inspect(q: Query, send: Send): Promise<Snapshot> {
       data: head[1],
     }),
   );
-  if (!Number.isSafeInteger(timestamp) || timestamp <= 0)
+  if (
+    !Number.isSafeInteger(timestamp) ||
+    timestamp <= 0 ||
+    timestamp > 8640000000000
+  )
     throw Error("Bad block time.");
+  if (pin && pin.timestamp !== timestamp)
+    throw Error("Block header timestamp does not match the call.");
   const { values: meta } = await batch(
     2,
     [
@@ -221,7 +238,7 @@ export async function inspect(q: Query, send: Send): Promise<Snapshot> {
     decodeFunctionResult({ abi, functionName: "VERSION", data: meta[1] }) !==
       "1.4.1" ||
     decodeFunctionResult({ abi, functionName: "getChainId", data: meta[2] }) !==
-      97n
+      expected
   )
     throw Error("Unexpected Safe factory, chain or implementation version.");
   let wallet: Address;

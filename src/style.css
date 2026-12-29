@@ -824,3 +824,118 @@ small {
     padding: 18px 12px;
   }
 }
+
+.sides {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.side strong,
+.side small {
+  display: block;
+}
+.side strong {
+  font-size: 14px;
+}
+.side small {
+  color: #e0dafa;
+  margin-top: 6px;
+  font: var(--mono);
+}
+.side.aligned {
+  border-color: #6cbeac;
+  background: #203644;
+}
+.side.drift {
+  border-color: #ffbd80;
+  background: #433345;
+}
+.aligned strong {
+  color: #91edd1;
+}
+.drift strong {
+  color: #ffcf9d;
+}
+.matrix {
+  margin: 16px 0;
+  table-layout: auto;
+}
+.matrix td,
+.matrix th {
+  text-align: center;
+}
+.matrix td:first-child,
+.matrix th:first-child {
+  text-align: left;
+}
+.matrix .mismatch {
+  background: #fff3de;
+  color: #8d4411;
+  font-weight: 800;
+}
+#echoResult {
+  color: var(--iris);
+  font-size: 14px;
+  font-weight: 700;
+}
+#routeFile {
+  margin: 4px 0 12px;
+}
+#pair {
+  color: var(--iris);
+  border-color: #bdb2ed;
+}
+#facts dd,
+.matrix code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .actions #edit,
+  .actions #reset {
+    grid-column: auto;
+  }
+  .actions:has(#reset[hidden]) #edit,
+  .actions:has(#pair[hidden]) #reset {
+    grid-column: 1/-1;
+  }
+  .matrix code {
+    font-size: 11px;
+  }
+  .matrix td,
+  .matrix th {
+    font-size: 12px;
+    padding: 9px 4px;
+  }
+  .side strong,
+  .side small {
+    font-size: 11px;
+  }
+  #facts .eyeline button {
+    flex-shrink: 0;
+  }
+}
+
+.matrix :is(th, td):not(:first-child) {
+  white-space: nowrap;
+  padding-inline: 5px;
+}
+.matrix th:first-child,
+.matrix td:first-child {
+  width: 56%;
+}
+@media (max-width: 580px) {
+  .matrix th:first-child,
+  .matrix td:first-child {
+    width: auto;
+  }
+  .matrix td:not(:first-child),
+  .matrix th:not(:first-child) {
+    padding-inline: 3px;
+  }
+}
+
+#stopReview {
+  margin-top: 16px;
+  background: transparent;
+  color: #fff;
+  border-color: #b9afec;
+}

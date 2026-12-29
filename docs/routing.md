@@ -1,47 +1,60 @@
 # Quiet Quorum · Nym routing report
 
-[Review](https://stetang98.github.io/quiet-quorum/) · [Recorded responses](../evidence/rehearsal.json) · [Paired samples](../evidence/latency.json) · [Browser check](../evidence/browser.json)
+[Open the app](https://stetang98.github.io/quiet-quorum/) · [Paired testnet calls](../evidence/pair.json) · [Nine timing pairs](../evidence/sessions.json) · [Hosted browser run](../evidence/public-browser.json)
 
-## What leaves the browser
+**A reviewer wants to check two signing policies without sending their own IP to either RPC or sharing the team's checklist.** The browser runs every live chain read through [mix-fetch 3.1.2](https://nym.com/docs/developers/mix-fetch) and mix-tunnel 0.3.7. No browser option sends those reads directly. Both fictional examples can be decoded locally from the downloaded bundle.
 
-| Flow | Path | Reason and visible information |
-|---|---|---|
-| Page, fonts, icon, scripts and optional pitch | Direct HTTPS to the page origin | Bootstrap and same-origin static media. The host sees the visit. No address, policy, query string or analytics payload is added. Fonts and the SDK are bundled. |
-| Directory lookup | Direct HTTPS to validator.nymtech.net | Nym topology and gateway discovery precede the tunnel. The directory sees the client's connection. |
-| Gateway | Direct WSS to the Nym gateway chosen by the SDK | Encrypted transport into the network. The entry sees the source IP. Gateway hosts rotate. The browser permits WSS for this reason. |
-| Block, factory and policy requests | Nym mixnet to https://bsc-testnet.bnbchain.org/ | Three HTTPS POSTs through mix-fetch 3.1.2 and mix-tunnel 0.3.7. The RPC sees an exit IP and the payload. TLS inside the tunnel terminates at the RPC endpoint. |
-| Local brief, replay, comparison and JSON download | Local only | No upload. A saved report contains the proposal or wallet and returned data. Treat it as sensitive. |
-| Source and method links | User-initiated direct navigation to GitHub | The browser suppresses referrers. No wallet data is inserted in a link. |
-| Separate CLI benchmarks | Both direct and Nym | The same public rehearsal is sent on both paths. api.ipify.org compares IPv4 egress. This is opt-in diagnostic traffic outside the app. |
+## Outbound inventory
 
-[Transport code](../src/route.ts) · [Nym browser guidance](https://nym.com/docs/developers/browser-routing) · [SDK](https://nym.com/docs/developers/mix-fetch)
+| Destination and trigger                                                                                                       | Route                                | Information available                                                                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| stetang98.github.io on page load, first live check and video playback                                                         | Direct HTTPS                         | HTML, fonts, scripts, worker code, icon and video. The host sees the connection. The app puts no wallet data in the URL.                                                                          |
+| validator.nymtech.net on setup and optional exit comparison                                                                   | Direct HTTPS                         | SDK topology discovery and a public exit listing. The directory sees the connection. The comparison downloads a listing and matches locally without a wallet or IP search parameter.              |
+| Nym entry gateway chosen by the SDK                                                                                           | Direct WSS                           | Entry sees the source address and encrypted tunnel traffic. Host selection varies. The SDK can keep gateway identity in browser storage.                                                          |
+| DNS for protected destinations                                                                                                | SDK tunnel                           | The SDK resolves the destination in the tunnel, with its own cache. DNS for initial page, direct diagnostics and bootstrap follows the host environment. We made no packet-level DNS measurement. |
+| [BSC Testnet](https://docs.bnbchain.org/bnb-smart-chain/developers/json_rpc/json-rpc-endpoint/) 97 · bsc-testnet.bnbchain.org | Nym to HTTPS                         | Five JSON-RPC requests for a BSC review. The endpoint sees timing, the exit address and the proposed setup or public Safe address.                                                                |
+| [opBNB Testnet](https://docs.bnbchain.org/bnb-opbnb/get-started/network-info/) 5611 · opbnb-testnet.publicnode.com            | Nym to HTTPS                         | Five equivalent requests for an opBNB review with a different finality selector. A paired check reads BSC first.                                                                                  |
+| api.ipify.org on **Check my route** only                                                                                      | One direct HTTPS GET and one via Nym | The echo service can associate the two observations by time. Both calls use the same IPv4-only JSON URL. Neither sends chain data or requires a wallet.                                           |
+| GitHub source and method links                                                                                                | Direct navigation on click           | Referrer suppressed. No address parameters.                                                                                                                                                       |
+| Expected policy, comparison, saved examples and downloads                                                                     | Local                                | Result JSON contains query inputs and responses, with reduced header fields. Treat it as sensitive. Route JSON omits addresses, calldata and IPs. No telemetry.                                   |
+| Separate Node benchmark commands                                                                                              | Direct and Nym                       | Fixed public BSC inputs and an opt-in IP check. These CLI baselines do not run inside a page visit.                                                                                               |
 
-## What we observed
+A proposed roster can contain the same addresses as the private checklist. Both RPC providers can observe the calls, and colluding observers might correlate timing. No signing, transaction broadcast or on-chain privacy claim.
 
-On 28 December 2026 the [three-pair experiment](../scripts/medians.ts) returned identical business fields in every pair. An earlier [single capture](../scripts/benchmark.ts) records the raw requests and replies. The current block and timestamp naturally differed across paths. A pair uses the same synthetic signers, threshold and salt. Each review pins its own block. The order alternates direct first, Nym first, direct first. No failed pairs in these three attempts.
+## What the endpoints answered
 
-| Real flow, median milliseconds | Direct | Nym |
-|---|---:|---:|
-| Multicall3 chain ID, block and timestamp | 1,530 | 911 |
-| Factory proxy code, singleton version and chain ID | 304 | 1,735 |
-| Simulated creation plus policy readback | 465 | 1,971 |
-| Total per full review | 2,287 | 4,990 |
+In a [two-chain recording](../evidence/pair.json), both rehearsals required two signatures, but the third owner differed. The [reader](../src/review.ts) requests `eth_getFinalizedHeader(-2)` on BSC and `eth_getBlockByNumber("finalized", false)` on opBNB. [Selection semantics differ](cross-chain.md). The two heights are independent.
 
-The last row is the median of sums. Nym setup took 14,286 ms once, excluded along with echo time. First-use effects, path order and caching matter. The first Nym block request took 6,708 ms. These are small, single-device, single-tunnel observations. No general speed or anonymity claim follows.
+At each height, three explicit `eth_call` requests run [Multicall3](../src/safe.ts). The first checks the network and timestamp. The second checks the factory and Safe implementation. The third reads a deployed Safe or simulates setup and reads back the owner policy. A final `eth_getBlockByNumber` at the original height must agree on hash, height and timestamp. A failed check clears the live verdict for the whole comparison. Consistent replies cannot establish independent consensus, physical key control or recency since a rotation.
 
-**Egress.** We compared both validated IPv4 strings in memory at the same echo service. They differed in both experiments. Published records contain the Boolean only. For a private side-by-side inspection, run `npm run benchmark -- --show-ip` locally and keep terminal output private. The echo establishes a changed source for its own request. The shared SDK, application transport and independent browser checks connect this observation to the RPC flow. We have no access to RPC server logs.
+**Reproduce offline.** Run `npx tsx --test tests/review.test.ts`. The test regenerates requests and decodes both recordings. Mutating the final hash or the claimed result fails the check. `npm run pair` collects a separate Nym-only capture under `.tmp/pair.json`.
 
-## Public browser reproduction
+## Egress and direct-read checks
 
-A [second run against the hosted site](../evidence/public-browser.json) exercised Chrome’s direct-RPC block, then a 2-of-3 proposal at block 151,137,790 and the public demo wallet at block 151,137,802. End-to-end wall times from pressing Check were 33.407 s with setup and 4.670 s with the same warm tunnel. The second read reported an enabled module. The film shows an earlier local production build reading Testnet. These two browser runs are separate from the paired Node CLI benchmark.
+1. Choose **Check my route** to opt in. The [probe](../src/session.ts) uses the active SDK session, validates both IPv4 replies from [ipify](https://api.ipify.org/?format=json) and compares them before redaction. Both the direct and routed IPs are withheld. If different, the app checks for an advertised IPR exit using [Nym’s directory](https://validator.nymtech.net/api/api-docs/openapi.json). Missing or incomplete directory data is inconclusive. A listed address supports attribution for the echo only. We have no RPC server logs.
+2. [The startup guard](../src/guard.ts) checks page fetch and XHR for both hosts, then repeats before reviews. [The transport](../src/route.ts) requires a ready tunnel, a fixed endpoint, POST and disabled redirects. There is one retry for an unsuccessful exchange on the same private route. An RPC error or policy mismatch never triggers a direct request.
+3. The [browser check](../scripts/browser-proof.ts) retains native fetch before the guard loads. It attempts a bodyless direct HEAD to both RPC hosts, requires enforced `connect-src` violations, and checks normal external HTTPS origins before the optional echo. [CSP](../index.html) permits the host, Nym directory, opt-in ipify and WSS. WSS remains broad for dynamic gateway selection. Browser extensions, modified page code and OS-level observation are outside this check. See [Nym’s browser guide](https://nym.com/docs/developers/browser-routing).
+4. [Browser tests](../e2e/pair.spec.ts) exercise unavailable SDK, cancellation, redaction and per-chain input selection. A rejected Safe read leaves the ready tunnel available for the corrected address. Stop review suppresses its result and further steps. An in-flight request may finish. Reload for a dead session.
 
-## Detecting accidental direct reads
+## Filmed run
 
-1. [The startup guard](../src/guard.ts) intercepts window fetch and XMLHttpRequest for the RPC host. The app checks both before live reads. The client accepts only the preset HTTPS endpoint and POST with redirects disabled. It has no direct fallback.
-2. [The page policy](../index.html) limits HTTP connections to the site and Nym directory, allows WSS gateways and restricts worker, script, image and frame sources. In Chrome the [browser proof](../scripts/browser-proof.ts) retained the native fetch before installing the guard and attempted a bodyless HEAD to the RPC origin. Chrome emitted an enforced `connect-src` violation. Both subsequent live reads succeeded under the same CSP. The only other direct HTTPS origin observed during those reads was the Nym directory. The SDK reported a WSS gateway.
-3. [The offline browser tests](../e2e/review.spec.ts) deny the lazy SDK load and assert that the preceding result is cleared, no direct request takes its place and the recorded example can be restored. The app never prompts for a wallet.
-4. A browser guard cannot constrain arbitrary extensions or modified JavaScript. WSS remains a deliberate broad exception for SDK gateway choice. Node CLI comparisons do not inherit browser CSP. The SDK may use local storage for its gateway identity. Timing, application data and page-host access remain observable.
+The [browser trace](../evidence/browser.json) covers Chrome 159 and the production build on localhost on 29 December 2026. The initial corrected proposal took 67.974 s including setup. An intentional read of a non-Safe produced no verdict. Replacing it with the [EquiliBot example](https://github.com/UjjwalCodes01/Equilibot/blob/7b3ebe796da1dc08710df6783de4c0c3bbc9c382/README.md#L130-L142) worked in the same tab in 7.876 s. The paired rehearsal took 24.655 s at BSC 151,231,694 and opBNB 238,825,631. The hash and timing for each read appear in the trace. No direct RPC appeared. The optional echo observed different IPs. Its exit was **not matched** in the listing for this run. The [video](https://stetang98.github.io/quiet-quorum/demo.mp4) uses edited screen captures with wait times shortened and Sound-generated English narration.
 
-## Re-run
+## Paired latency
 
-`npm run benchmark` writes a new `.tmp/rehearsal.json`. `npm run medians` writes `.tmp/latency.json` and fails if it cannot obtain three valid pairs in five attempts. `npm run proof` checks the production build served on port 47886. See the [README](../README.md) for setup. Use a fresh Chrome session. Leave the tab open while Nym connects. No user-supplied addresses are accepted by the command-line comparisons.
+On 29 December 2026 the [measurement script](../scripts/sessions.ts) started three independent Node processes on one machine and created three tunnels. All three validated echoes changed. All nine alternating pairs matched on business data with zero failed pairs in this run. Different heights and timestamps are expected. The [raw summary](../evidence/sessions.json) includes every attempt and setup cost.
+
+| Median milliseconds across nine pairs               | Direct |    Nym |
+| --------------------------------------------------- | -----: | -----: |
+| Chain ID, block and timestamp                       |  1,396 |  1,227 |
+| Proxy creation code, singleton version and chain ID |    296 |  2,836 |
+| Simulated creation and policy readback              |    462 |  2,772 |
+| Total for the three reads                           |  2,155 | 10,396 |
+
+The total is the median of per-run sums. Median cold setup was **16,772 ms** extra. Echo and setup are excluded. This benchmark isolates the same three BSC contract flows as the [initial three pairs](../evidence/latency.json) and [original raw capture](../evidence/rehearsal.json). It excludes both header calls and all opBNB time. First-use effects, caching and shared routes matter. These small samples cannot predict a user's wait.
+
+Development runs also encountered intermittent tunnel timeouts and an unavailable opBNB endpoint at opbnb-testnet-rpc.bnbchain.org. The current app uses the PublicNode endpoint listed above. The paired benchmark is separate from browser reliability testing. Recorded examples remain usable when a live request fails.
+
+## Reproduce online
+
+From a [clean checkout](../README.md#reproduce), `npx tsx scripts/sessions.ts` writes `.tmp/sessions.json`. `npm run medians` reproduces the single-tunnel method. Both use direct requests for comparison. `npm run proof` runs the live browser path at localhost port 47886, including a deliberately invalid address, its correction, the pair and an opt-in echo. `npm run proof -- --public` targets GitHub Pages. For the matrix, compare the two third-owner rows and the two hashes in the downloaded files. All observations depend on the public services being up.
