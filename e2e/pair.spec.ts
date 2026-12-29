@@ -115,3 +115,12 @@ test("Stop an unfinished setup without allowing its late result to replace the r
   resume();
   await expect(page.locator("h1")).toHaveText("One signature is enough.");
 });
+
+test("Use the same half-up rounding for benchmark medians as the film", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const last = page.locator("#benchmark tr").last();
+  await expect(last.locator("th").nth(1)).toHaveText("2.16 s");
+  await expect(last.locator("th").last()).toHaveText("10.40 s");
+});

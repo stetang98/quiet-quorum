@@ -41,7 +41,7 @@ let comparison: Awaited<ReturnType<typeof probe>> | undefined;
 let busy = false;
 const setup = by<HTMLDialogElement>("setup"),
   movie = by<HTMLDialogElement>("movie");
-const elapsed = (ms: number) => (ms / 1000).toFixed(2) + " s";
+const elapsed = (ms: number) => (Math.round(ms / 10) / 100).toFixed(2) + " s";
 const format = (value: string) => Number(value).toLocaleString("en-US");
 const guardOK = async () => {
   const pass = await guard();

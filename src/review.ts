@@ -95,7 +95,22 @@ export async function review(
           const body = await res.text();
           if (body.length > (request.method === "eth_call" ? 132000 : 1500000))
             throw Error("Reply too large.");
-          return JSON.parse(body);
+          const response = JSON.parse(body);
+          // Public pools may send successive calls to nodes at different heights.
+          // Repeat only explicit availability errors, without advancing the pin.
+          if (
+            response?.jsonrpc === "2.0" &&
+            response.id === request.id &&
+            !("result" in response) &&
+            response.error &&
+            typeof response.error.message === "string" &&
+            /^(?:header not found|unknown block|missing trie node|state is not available|rate limit exceeded|request timed out|too many requests|resource unavailable)\b/i.test(
+              response.error.message,
+            )
+          ) {
+            throw Error("RPC temporarily unavailable.");
+          }
+          return response;
         })(),
         45000,
       );

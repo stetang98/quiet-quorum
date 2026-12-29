@@ -151,3 +151,26 @@ test("A cancelled review schedules no second attempt or later block read", async
   );
   assert.equal(count, 1);
 });
+
+test("A temporarily missing header retries at the original height", async () => {
+  const pins: string[] = [];
+  const r = await review(5611, pair[1], async (_, init) => {
+    const { id, params } = JSON.parse(String(init.body));
+    if (id === 2) {
+      pins.push(params[1]);
+      if (pins.length === 1)
+        return Response.json({
+          id,
+          jsonrpc: "2.0",
+          error: { code: -32000, message: "header not found" },
+        });
+    }
+    return Response.json(
+      [...op.frames, ...op.headers].find((f) => f.request.id === id)!.reply,
+    );
+  });
+  assert.equal(r.frames[1].attempts, 2);
+  assert.equal(pins.length, 2);
+  assert.equal(pins[0], pins[1]);
+  assert.equal(BigInt(pins[0]).toString(), op.pin.block);
+});
