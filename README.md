@@ -14,7 +14,7 @@ Before the first payroll after a key rotation, a signer needs to know whether an
 4. To try a real account, select **Review another setup → BSC Testnet → Deployed Safe → Fill public EquiliBot example**. This [third-party test case](https://github.com/UjjwalCodes01/Equilibot/blob/7b3ebe796da1dc08710df6783de4c0c3bbc9c382/README.md#L130-L142) had one matching owner and an enabled module. Its threshold alone cannot describe every way the Safe can execute. No affiliation.
 5. **Route report → Check my route** optionally compares your direct and tunneled IPs with ipify. The report shows whether they differ and checks the routed address against Nym’s exit directory locally. Neither address is exported.
 
-[Research and alternatives](docs/need.md) · [Why this matters for key rotations](docs/cross-chain.md) · [Browser checks](scripts/browser-proof.ts) · [Policy tests](tests/brief.test.ts) · [Replay tests](tests/review.test.ts)
+[Research and alternatives](docs/need.md) · [Why this matters for key rotations](docs/cross-chain.md) · [Hosted checks](docs/routing.md#hosted-verification) · [Browser script](scripts/browser-proof.ts) · [Policy tests](tests/brief.test.ts) · [Replay tests](tests/review.test.ts)
 
 ## How it works
 

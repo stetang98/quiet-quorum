@@ -1,36 +1,220 @@
 {
-  "time": "2026-12-28T15:56:54.238Z",
+  "echo": {
+    "changed": true,
+    "directMs": 1349,
+    "mixMs": 5976,
+    "source": "api.ipify.org",
+    "checkedAt": "2026-12-29T03:50:28.326Z",
+    "directoryMatch": false
+  },
+  "afterOptionalEcho": [
+    "https://validator.nymtech.net",
+    "https://api.ipify.org"
+  ],
+  "cspHosts": [
+    "https://bsc-testnet.bnbchain.org/",
+    "https://opbnb-testnet.publicnode.com/"
+  ],
+  "correctedAddressAfterFailedRead": true,
+  "time": "2026-12-29T03:50:30.652Z",
   "page": "https://stetang98.github.io/quiet-quorum/",
   "chromium": "159.0.8154.113",
   "guard": "Direct fetch and XHR blocked by the app.",
   "cspEnforced": true,
-  "httpsDirectOtherThanHost": [
-    "https://validator.nymtech.net"
-  ],
-  "gatewayProtocols": [
-    "wss:"
-  ],
+  "httpsDirectOtherThanHost": ["https://validator.nymtech.net"],
+  "gatewayProtocols": ["wss:"],
   "results": [
     {
+      "route": {
+        "chain": 97,
+        "endpoint": "https://bsc-testnet.bnbchain.org/",
+        "pin": {
+          "chain": 97,
+          "block": "151232631",
+          "hash": "0xdccfef8c1dc75748719914c7945a8ffdac379037a7529ab5bd9ddfb62b4ec83e",
+          "timestamp": 1798516165,
+          "method": "eth_getFinalizedHeader(-2) · fast finality or ≥2/3 validator threshold"
+        },
+        "steps": [
+          {
+            "id": 4,
+            "method": "eth_getFinalizedHeader",
+            "ms": 7503,
+            "attempts": 1
+          },
+          {
+            "id": 1,
+            "method": "eth_call",
+            "ms": 1000,
+            "attempts": 1
+          },
+          {
+            "id": 2,
+            "method": "eth_call",
+            "ms": 2130,
+            "attempts": 1
+          },
+          {
+            "id": 3,
+            "method": "eth_call",
+            "ms": 2859,
+            "attempts": 1
+          },
+          {
+            "id": 5,
+            "method": "eth_getBlockByNumber",
+            "ms": 779,
+            "attempts": 1
+          }
+        ]
+      },
       "mode": "plan",
-      "elapsedMs": 33407,
-      "block": "151137790",
+      "elapsedMs": 40173,
+      "block": "151232631",
       "verdict": "The owner policy matches.",
-      "reads": [
-        "7.38 s · eth_call",
-        "1.62 s · eth_call",
-        "1.99 s · eth_call"
-      ]
+      "reads": ["1.00 s · eth_call", "2.13 s · eth_call", "2.86 s · eth_call"]
     },
     {
+      "route": {
+        "chain": 97,
+        "endpoint": "https://bsc-testnet.bnbchain.org/",
+        "pin": {
+          "chain": 97,
+          "block": "151232665",
+          "hash": "0x55d21bfeff21b6b002afc1d81a8a12f3f2e126dc14d1c5609045ed267400f3e6",
+          "timestamp": 1798516180,
+          "method": "eth_getFinalizedHeader(-2) · fast finality or ≥2/3 validator threshold"
+        },
+        "steps": [
+          {
+            "id": 4,
+            "method": "eth_getFinalizedHeader",
+            "ms": 1007,
+            "attempts": 1
+          },
+          {
+            "id": 1,
+            "method": "eth_call",
+            "ms": 1014,
+            "attempts": 1
+          },
+          {
+            "id": 2,
+            "method": "eth_call",
+            "ms": 1763,
+            "attempts": 1
+          },
+          {
+            "id": 3,
+            "method": "eth_call",
+            "ms": 3618,
+            "attempts": 1
+          },
+          {
+            "id": 5,
+            "method": "eth_getBlockByNumber",
+            "ms": 827,
+            "attempts": 1
+          }
+        ]
+      },
       "mode": "existing",
-      "elapsedMs": 4670,
-      "block": "151137802",
+      "elapsedMs": 8696,
+      "block": "151232665",
       "verdict": "Owner match. Check modules.",
-      "reads": [
-        "0.89 s · eth_call",
-        "2.12 s · eth_call",
-        "1.46 s · eth_call"
+      "reads": ["1.01 s · eth_call", "1.76 s · eth_call", "3.62 s · eth_call"]
+    },
+    {
+      "mode": "pair",
+      "elapsedMs": 32338,
+      "verdict": "Same threshold, different owners.",
+      "routes": [
+        {
+          "chain": 97,
+          "endpoint": "https://bsc-testnet.bnbchain.org/",
+          "pin": {
+            "chain": 97,
+            "block": "151232685",
+            "hash": "0x36c9f5d8242c820bb7878efe7656564714b9d940a1ed5562edf3c644676c8c53",
+            "timestamp": 1798516189,
+            "method": "eth_getFinalizedHeader(-2) · fast finality or ≥2/3 validator threshold"
+          },
+          "steps": [
+            {
+              "id": 4,
+              "method": "eth_getFinalizedHeader",
+              "ms": 944,
+              "attempts": 1
+            },
+            {
+              "id": 1,
+              "method": "eth_call",
+              "ms": 4065,
+              "attempts": 1
+            },
+            {
+              "id": 2,
+              "method": "eth_call",
+              "ms": 1525,
+              "attempts": 1
+            },
+            {
+              "id": 3,
+              "method": "eth_call",
+              "ms": 3525,
+              "attempts": 1
+            },
+            {
+              "id": 5,
+              "method": "eth_getBlockByNumber",
+              "ms": 2108,
+              "attempts": 1
+            }
+          ]
+        },
+        {
+          "chain": 5611,
+          "endpoint": "https://opbnb-testnet.publicnode.com/",
+          "pin": {
+            "chain": 5611,
+            "block": "238827503",
+            "hash": "0x3f5f793159ac40234206a581210fa82f408fc263d190a5b5abf49d6e76624f83",
+            "timestamp": 1798516202,
+            "method": "eth_getBlockByNumber(\"finalized\", false)"
+          },
+          "steps": [
+            {
+              "id": 4,
+              "method": "eth_getBlockByNumber",
+              "ms": 8891,
+              "attempts": 1
+            },
+            {
+              "id": 1,
+              "method": "eth_call",
+              "ms": 5454,
+              "attempts": 1
+            },
+            {
+              "id": 2,
+              "method": "eth_call",
+              "ms": 2304,
+              "attempts": 1
+            },
+            {
+              "id": 3,
+              "method": "eth_call",
+              "ms": 2059,
+              "attempts": 1
+            },
+            {
+              "id": 5,
+              "method": "eth_getBlockByNumber",
+              "ms": 1031,
+              "attempts": 1
+            }
+          ]
+        }
       ]
     }
   ]

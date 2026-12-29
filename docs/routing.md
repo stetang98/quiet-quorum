@@ -40,6 +40,18 @@ At each height, three explicit `eth_call` requests run [Multicall3](../src/safe.
 
 The [browser trace](../evidence/browser.json) covers Chrome 159 and the production build on localhost on 29 December 2026. The initial corrected proposal took 67.974 s including setup. An intentional read of a non-Safe produced no verdict. Replacing it with the [EquiliBot example](https://github.com/UjjwalCodes01/Equilibot/blob/7b3ebe796da1dc08710df6783de4c0c3bbc9c382/README.md#L130-L142) worked in the same tab in 7.876 s. The paired rehearsal took 24.655 s at BSC 151,231,694 and opBNB 238,825,631. The hash and timing for each read appear in the trace. No direct RPC appeared. The optional echo observed different IPs. Its exit was **not matched** in the listing for this run. The [video](https://stetang98.github.io/quiet-quorum/demo.mp4) uses edited screen captures with wait times shortened and Sound-generated English narration.
 
+## Hosted verification
+
+On 29 December 2026 we tested [the deployed bundle](https://github.com/stetang98/quiet-quorum/tree/60f3ba209c5162623522d3c06efcf3ee94dd3fcf) from [source 0e34c02](https://github.com/stetang98/quiet-quorum/tree/0e34c024e0b14a6429978c631f6c5d01fc4c0d8d). The [desktop trace](../evidence/public-browser.json) recorded both enforced CSP blocks. During the normal reviews Chrome's page requests showed only the Nym directory as external HTTPS. ipify appeared after the optional test.
+
+| Chrome 159 on GitHub Pages           | Testnet blocks                        | Wall time | Result                                          |
+| ------------------------------------ | ------------------------------------- | --------: | ----------------------------------------------- |
+| First rehearsal, cold                | BSC 151,232,631                       |  40.173 s | Two signatures and all owners matched           |
+| Corrected deployed address, same tab | BSC 151,232,665                       |   8.696 s | Owner matched, enabled module detected          |
+| Paired rehearsal, warm               | BSC 151,232,685 and opBNB 238,827,503 |  32.338 s | Both needed two signatures. One owner differed. |
+
+The [separate 390 × 844 mobile emulation](../evidence/mobile-browser.json) reached the same paired verdict on BSC 151,232,692 and opBNB 238,827,503. The hosted desktop and mobile IPs changed in their respective echo comparisons. Neither routed address matched the public list in those checks. The files retain the comparison and timings without the addresses. These runs demonstrate application behavior and changed echo egress. They cannot independently identify the source IP seen by either RPC.
+
 ## Paired latency
 
 On 29 December 2026 the [measurement script](../scripts/sessions.ts) started three independent Node processes on one machine and created three tunnels. All three validated echoes changed. All nine alternating pairs matched on business data with zero failed pairs in this run. Different heights and timestamps are expected. The [raw summary](../evidence/sessions.json) includes every attempt and setup cost.

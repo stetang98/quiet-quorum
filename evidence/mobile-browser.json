@@ -1,0 +1,104 @@
+{
+  "url": "https://stetang98.github.io/quiet-quorum/",
+  "when": "2026-12-29T03:50:25.153Z",
+  "chrome": "159.0.8154.113",
+  "viewport": "390 × 844 emulated",
+  "echo": {
+    "changed": true,
+    "directMs": 1203,
+    "mixMs": 11227,
+    "source": "api.ipify.org",
+    "checkedAt": "2026-12-29T03:49:44.580Z",
+    "directoryMatch": false
+  },
+  "chains": [
+    {
+      "chain": 97,
+      "endpoint": "https://bsc-testnet.bnbchain.org/",
+      "pin": {
+        "chain": 97,
+        "block": "151232692",
+        "hash": "0xe8460f105aee46dc91ae0b05fc1c77cbfe5ad4d03c49349f3d27d518e404ee83",
+        "timestamp": 1798516192,
+        "method": "eth_getFinalizedHeader(-2) · fast finality or ≥2/3 validator threshold"
+      },
+      "steps": [
+        {
+          "id": 4,
+          "method": "eth_getFinalizedHeader",
+          "ms": 6972,
+          "attempts": 1
+        },
+        {
+          "id": 1,
+          "method": "eth_call",
+          "ms": 1068,
+          "attempts": 1
+        },
+        {
+          "id": 2,
+          "method": "eth_call",
+          "ms": 1907,
+          "attempts": 1
+        },
+        {
+          "id": 3,
+          "method": "eth_call",
+          "ms": 3373,
+          "attempts": 1
+        },
+        {
+          "id": 5,
+          "method": "eth_getBlockByNumber",
+          "ms": 1347,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "chain": 5611,
+      "endpoint": "https://opbnb-testnet.publicnode.com/",
+      "pin": {
+        "chain": 5611,
+        "block": "238827503",
+        "hash": "0x3f5f793159ac40234206a581210fa82f408fc263d190a5b5abf49d6e76624f83",
+        "timestamp": 1798516202,
+        "method": "eth_getBlockByNumber(\"finalized\", false)"
+      },
+      "steps": [
+        {
+          "id": 4,
+          "method": "eth_getBlockByNumber",
+          "ms": 12152,
+          "attempts": 1
+        },
+        {
+          "id": 1,
+          "method": "eth_call",
+          "ms": 2731,
+          "attempts": 1
+        },
+        {
+          "id": 2,
+          "method": "eth_call",
+          "ms": 2577,
+          "attempts": 1
+        },
+        {
+          "id": 3,
+          "method": "eth_call",
+          "ms": 3919,
+          "attempts": 1
+        },
+        {
+          "id": 5,
+          "method": "eth_getBlockByNumber",
+          "ms": 3249,
+          "attempts": 1
+        }
+      ]
+    }
+  ],
+  "externalPageHosts": ["validator.nymtech.net", "api.ipify.org"],
+  "verdict": "Same threshold, different owners."
+}
